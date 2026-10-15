@@ -1,0 +1,127 @@
+{
+ "world": "Тёмный авиа-минимализм",
+ "preamble": "Cinematic low-key product photography of a private aircraft. Dark graphite and charcoal environment, single soft cool rim light along the fuselage, subtle reflections on a wet dark floor, deep negative space, minimalist composition, photographic realism, no people, no text, no logos, no registration numbers, no watermark.",
+ "images": [
+  {
+   "id": "hero",
+   "raw": "raw/hero.png",
+   "ar": "16:9",
+   "ref": null,
+   "scene": "A sleek white light business jet parked alone on a dark apron at blue hour, seen from a low three-quarter front angle, nose at the right third of the frame. Upper third of the frame is empty dark dusky sky for text, the aircraft sits in the lower two thirds.",
+   "outputs": [
+    {
+     "file": "assets/hero.webp",
+     "width": 1920,
+     "quality": 78
+    },
+    {
+     "file": "assets/og.jpg",
+     "width": 1200,
+     "quality": 80,
+     "height": 630,
+     "fit": "cover",
+     "position": "centre",
+     "format": "jpeg"
+    }
+   ]
+  },
+  {
+   "id": "jet-midsize",
+   "raw": "raw/jet-midsize.png",
+   "ar": "4:3",
+   "ref": null,
+   "scene": "Mid-size business jet (twin rear-mounted engines, T-tail) in a dark hangar, side three-quarter view, graphite floor, aircraft centered.",
+   "outputs": [
+    {
+     "file": "assets/jet-midsize.webp",
+     "width": 1200,
+     "quality": 78
+    }
+   ]
+  },
+  {
+   "id": "jet-light",
+   "raw": "raw/jet-light.png",
+   "ar": "4:3",
+   "ref": null,
+   "scene": "Light business jet with small swept wings in a dark studio, front three-quarter view, matte graphite backdrop, aircraft centered.",
+   "outputs": [
+    {
+     "file": "assets/jet-light.webp",
+     "width": 1200,
+     "quality": 78
+    }
+   ]
+  },
+  {
+   "id": "turboprop",
+   "raw": "raw/turboprop.png",
+   "ar": "4:3",
+   "ref": null,
+   "scene": "Single-engine turboprop utility aircraft with a large propeller and a rear cargo door, parked in a dark hangar, front three-quarter view, centered.",
+   "outputs": [
+    {
+     "file": "assets/turboprop.webp",
+     "width": 1200,
+     "quality": 78
+    }
+   ]
+  },
+  {
+   "id": "piston",
+   "raw": "raw/piston.png",
+   "ar": "4:3",
+   "ref": null,
+   "scene": "Modern single-engine piston four-seat aircraft with sleek composite fuselage, dark studio, three-quarter view, dark graphite floor, centered.",
+   "outputs": [
+    {
+     "file": "assets/piston.webp",
+     "width": 1200,
+     "quality": 78
+    }
+   ]
+  },
+  {
+   "id": "twin",
+   "raw": "raw/twin.png",
+   "ar": "4:3",
+   "ref": null,
+   "scene": "Modern twin-engine piston aircraft with two wing-mounted engines, dark hangar, three-quarter view, centered.",
+   "outputs": [
+    {
+     "file": "assets/twin.webp",
+     "width": 1200,
+     "quality": 78
+    }
+   ]
+  },
+  {
+   "id": "heli",
+   "raw": "raw/heli.png",
+   "ar": "4:3",
+   "ref": null,
+   "scene": "Sleek modern executive twin-turbine helicopter on a dark rooftop helipad at dusk, three-quarter view, centered, dark city glow far behind.",
+   "outputs": [
+    {
+     "file": "assets/heli.webp",
+     "width": 1200,
+     "quality": 78
+    }
+   ]
+  },
+  {
+   "id": "cabin",
+   "raw": "raw/cabin.png",
+   "ar": "16:9",
+   "ref": null,
+   "scene": "Luxury private jet cabin interior, dark leather seats and graphite wood trim, warm dim reading lights, windows showing dark blue dusk, empty cabin, symmetrical view down the aisle.",
+   "outputs": [
+    {
+     "file": "assets/cabin.webp",
+     "width": 1920,
+     "quality": 78
+    }
+   ]
+  }
+ ]
+}

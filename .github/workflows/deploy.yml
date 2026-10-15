@@ -1,0 +1,51 @@
+# Автодеплой папки ./ на демо-сервер при каждом push в develop.
+#
+# Settings → Secrets and variables → Actions:
+#   Secrets:   DEPLOY_KEY  — приватный SSH-ключ пользователя deploy
+#              DEPLOY_HOST — IP сервера
+#   Variables: DEMO_NAME   — имя демо из new-demo
+
+name: Deploy demo
+
+on:
+  push:
+    branches: [develop]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-demo
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check settings
+        run: |
+          [ -n "${{ secrets.DEPLOY_KEY }}" ]  || { echo "::error::Не задан secret DEPLOY_KEY"; exit 1; }
+          [ -n "${{ secrets.DEPLOY_HOST }}" ] || { echo "::error::Не задан secret DEPLOY_HOST"; exit 1; }
+          [ -n "${{ vars.DEMO_NAME }}" ]      || { echo "::error::Не задана variable DEMO_NAME"; exit 1; }
+
+      - name: Check site folder
+        run: |
+          [ -f ./index.html ] || { echo "::error::Нет файла ./index.html"; exit 1; }
+
+      - name: Setup SSH
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "${{ secrets.DEPLOY_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "${{ secrets.DEPLOY_HOST }}" >> ~/.ssh/known_hosts
+
+      - name: Upload site
+        run: |
+          rsync -rlptz --delete --chmod=D755,F644 \
+            --exclude='.git' --exclude='.github' --exclude='.gitignore' --exclude='.nvmrc' \
+            --exclude='*.md' --exclude='node_modules' --exclude='.vscode' --exclude='.idea' \
+            --exclude='.DS_Store' \
+            ./ "deploy@${{ secrets.DEPLOY_HOST }}:/var/www/${{ vars.DEMO_NAME }}/"
+
+      - name: Summary
+        run: echo "✅ Обновлено демо ${{ vars.DEMO_NAME }}" >> "$GITHUB_STEP_SUMMARY"

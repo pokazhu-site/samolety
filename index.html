@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Аэровектор · продажа частных самолётов</title>
+<meta name="description" content="Продажа частных самолётов: подбор борта под задачу, проверка истории и документов, сопровождение сделки и постановка на учёт.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Аэровектор · продажа частных самолётов">
+<meta property="og:description" content="Подбор борта под задачу, проверка истории и документов, сопровождение сделки.">
+<meta property="og:image" content="assets/og.jpg">
+<link rel="preload" href="assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M4 17l24-11-8 20-5-8z%27 fill=%27%23e0a458%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vibe.css">
+<style>
+  @font-face { font-family: "Unbounded"; font-weight: 400 700; font-display: swap; src: url(assets/fonts/unbounded-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+  @font-face { font-family: "Unbounded"; font-weight: 400 700; font-display: swap; src: url(assets/fonts/unbounded-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+  @font-face { font-family: "Onest"; font-weight: 400; font-display: swap; src: url(assets/fonts/onest-400-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+  @font-face { font-family: "Onest"; font-weight: 400; font-display: swap; src: url(assets/fonts/onest-400-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+  @font-face { font-family: "Onest"; font-weight: 500; font-display: swap; src: url(assets/fonts/onest-500-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+  @font-face { font-family: "Onest"; font-weight: 500; font-display: swap; src: url(assets/fonts/onest-500-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+  @font-face { font-family: "Onest"; font-weight: 600; font-display: swap; src: url(assets/fonts/onest-600-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+  @font-face { font-family: "Onest"; font-weight: 600; font-display: swap; src: url(assets/fonts/onest-600-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+
+  .v-page {
+    --v-canvas: #0d0e10; --v-surface: #17191d;
+    --v-ink: #eceae6; --v-ink-soft: #9a9ea6;
+    --v-accent: #e0a458; --v-accent-ink: #15110a;
+    --v-font-display: "Unbounded", "Arial", sans-serif;
+    --v-font-text: "Onest", "Segoe UI", system-ui, sans-serif;
+    --v-shadow-color: 0 0 0;
+    --v-radius: 6px;
+  }
+  html, body { background: #0d0e10; }
+  .v-page .v-display { font-weight: 500; letter-spacing: -0.02em; }
+  .v-page .v-display em { font-style: normal; color: var(--v-accent); }
+  .v-page [id] { scroll-margin-top: 5rem; }
+  .tap { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+  @media (max-width: 760px) { .v-page { --v-t-sm: 1rem; --v-t-xs: 0.8125rem; } }
+
+  /* шапка */
+  .bar { position: fixed; inset: 0 0 auto 0; z-index: 30; display: flex; align-items: center; justify-content: space-between;
+    padding: var(--v-3) var(--v-gutter); gap: var(--v-4);
+    background: linear-gradient(to bottom, rgb(13 14 16 / .85), rgb(13 14 16 / 0));
+    transition: background-color .24s var(--v-ease-out), box-shadow .24s var(--v-ease-out); }
+  .bar.is-scrolled { background: rgb(13 14 16); box-shadow: 0 1px 0 rgb(236 234 230 / .10); }
+  .bar__mark { font-family: var(--v-font-display); font-weight: 500; font-size: var(--v-t-sm); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; display: inline-flex; align-items: center; gap: .6em; min-height: 44px; }
+  .bar__mark svg { width: 1.2em; height: 1.2em; fill: var(--v-accent); }
+  .bar__right { display: flex; align-items: center; gap: var(--v-5); }
+  .bar__tel { font-weight: 500; font-size: var(--v-t-sm); color: var(--v-ink); }
+  @media (max-width: 760px) { .bar__tel { display: none; } .bar .v-btn { padding: .75em 1.1em; font-size: .9375rem; } }
+
+  /* hero */
+  .hero__back img { width: 112%; height: 112%; left: -6%; top: -4%; object-fit: cover; object-position: 60% 60%; }
+  .hero__veil { position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    background: linear-gradient(to bottom, rgb(13 14 16 / .75) 0%, rgb(13 14 16 / .15) 55%, rgb(13 14 16 / .9) 100%); }
+  .hero__copy { position: absolute; z-index: 3; left: var(--v-gutter); right: var(--v-gutter); top: clamp(6rem, 17vh, 11rem); }
+  .hero__copy .v-display { font-size: var(--v-t-3xl); max-width: 15ch; line-height: 1.02; }
+  .hero__copy .v-lede { margin-top: var(--v-5); max-width: 40ch; color: var(--v-ink); opacity: .9; }
+  .hero__cta { margin-top: var(--v-6); display: flex; gap: var(--v-4); flex-wrap: wrap; }
+  .hero__note { position: absolute; z-index: 3; left: var(--v-gutter); right: var(--v-gutter); bottom: clamp(1.5rem, 5vh, 3.5rem);
+    display: flex; gap: var(--v-3) var(--v-8); flex-wrap: wrap; font-size: var(--v-t-sm); color: var(--v-ink-soft); }
+  .hero__note b { color: var(--v-ink); font-weight: 500; }
+  @media (max-width: 760px) {
+    .hero__copy .v-display { font-size: var(--v-t-2xl); }
+    .hero__note { display: none; }
+    .hero__back img { object-position: 70% 70%; }
+  }
+
+  .demo-for { display: inline-block; margin: 0 0 var(--v-4); padding: .45em .9em; border-radius: 999px; font-size: var(--v-t-xs); letter-spacing: .04em;
+    color: var(--v-ink); background: rgb(23 25 29 / .8); box-shadow: inset 0 0 0 1px rgb(224 164 88 / .5); }
+
+  /* о нас */
+  .about__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--v-8) var(--v-9); align-items: end; }
+  .about__list { display: grid; gap: var(--v-6); list-style: none; padding: 0; margin: 0; counter-reset: n; }
+  .about__list li { counter-increment: n; border-top: 1px solid rgb(236 234 230 / .14); padding-top: var(--v-4); display: grid; gap: .4em; }
+  .about__list li::before { content: "0" counter(n); font-family: var(--v-font-display); font-size: var(--v-t-xs); color: var(--v-accent); letter-spacing: .1em; }
+  .about__list h3 { font-size: var(--v-t-lg); font-weight: 500; margin: 0; }
+  .about__list p { margin: 0; color: var(--v-ink-soft); max-width: 46ch; }
+  @media (max-width: 860px) { .about__grid { grid-template-columns: 1fr; } }
+
+  /* каталог: боковая лента */
+  .fleet__stage { display: flex; align-items: center; }
+  .rail { display: flex; align-items: stretch; gap: var(--v-5); padding-inline: var(--v-gutter); width: max-content; }
+  .rail__intro { width: min(24rem, 80vw); display: flex; flex-direction: column; justify-content: center; gap: var(--v-4); padding-right: var(--v-6); }
+  .card { width: min(26rem, 82vw); background: var(--v-surface); border-radius: var(--v-radius); overflow: hidden; display: flex; flex-direction: column;
+    box-shadow: inset 0 0 0 1px rgb(236 234 230 / .08); }
+  .card__img { aspect-ratio: 4 / 3; overflow: hidden; background: #111; }
+  .card__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .card__body { padding: var(--v-5); display: grid; gap: var(--v-3); flex: 1; align-content: start; }
+  .card__body h3 { margin: 0; font-family: var(--v-font-display); font-weight: 500; font-size: var(--v-t-lg); letter-spacing: -.01em; }
+  .card__body .v-label { color: var(--v-accent); }
+  .card__spec { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .6em 1em; font-size: var(--v-t-sm); color: var(--v-ink-soft); }
+  .card__spec b { display: block; color: var(--v-ink); font-weight: 500; font-size: var(--v-t-base); }
+  .card__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--v-3); margin-top: auto; padding-top: var(--v-4); border-top: 1px solid rgb(236 234 230 / .1); }
+  .card__price { font-family: var(--v-font-display); font-size: var(--v-t-base); }
+  .card__price small { display: block; font-family: var(--v-font-text); font-size: var(--v-t-xs); color: var(--v-ink-soft); }
+  .card__link { font-weight: 600; color: var(--v-accent); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+  .card__link:hover { text-decoration: underline; }
+  .fleet__note { width: min(20rem, 70vw); display: flex; align-items: center; padding-right: var(--v-gutter); color: var(--v-ink-soft); font-size: var(--v-t-sm); }
+
+  /* процесс */
+  .flow__bg img { width: 100%; height: 100%; object-fit: cover; opacity: .8; }
+  .flow__veil { position: absolute; inset: 0; z-index: 2; background: linear-gradient(to right, rgb(13 14 16 / .92) 0%, rgb(13 14 16 / .55) 60%, rgb(13 14 16 / .25) 100%); }
+  .flow__head { position: absolute; z-index: 3; left: var(--v-gutter); top: clamp(5.5rem, 14vh, 8rem); }
+  .flow__steps { position: absolute; z-index: 3; left: var(--v-gutter); right: var(--v-gutter); top: 42%; max-width: 40rem; }
+  .flow__steps > div { position: absolute; inset: 0 auto auto 0; display: grid; gap: .5em; }
+  .flow__steps .n { font-family: var(--v-font-display); font-size: var(--v-t-3xl); color: var(--v-accent); line-height: 1; }
+  .flow__steps h3 { margin: 0; font-size: var(--v-t-xl); font-weight: 500; }
+  .flow__steps p { margin: 0; color: var(--v-ink-soft); max-width: 42ch; }
+  @media (max-width: 760px) { .flow__steps { top: 38%; } .flow__steps .n { font-size: var(--v-t-2xl); } }
+
+  /* финал */
+  .cta__bg img { width: 100%; height: 100%; object-fit: cover; opacity: .45; }
+  .cta__veil { position: absolute; inset: 0; z-index: 2; background: radial-gradient(ellipse at 30% 50%, rgb(13 14 16 / .55), rgb(13 14 16 / .9)); }
+  .cta__copy { position: absolute; z-index: 3; left: var(--v-gutter); right: var(--v-gutter); top: 50%; transform: translateY(-46%); max-width: 44rem; }
+  .cta__copy .v-lede { margin-top: var(--v-4); }
+  .cta__btns { margin-top: var(--v-6); display: flex; gap: var(--v-4); flex-wrap: wrap; }
+  .cta__contacts { margin-top: var(--v-6); display: grid; gap: .3em; color: var(--v-ink-soft); font-size: var(--v-t-sm); }
+  .cta__contacts a { color: var(--v-ink); }
+  .foot { padding: var(--v-6) var(--v-gutter); font-size: var(--v-t-xs); color: var(--v-ink-soft); border-top: 1px solid rgb(236 234 230 / .1); }
+</style>
+</head>
+<body>
+<div class="v-page">
+  <span data-v-progress></span>
+  <div class="v-grain" aria-hidden="true"></div>
+
+  <header class="bar" id="bar">
+    <a class="bar__mark" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 17l24-11-8 20-5-8z"/></svg>Аэровектор</a>
+    <div class="bar__right">
+      <a class="bar__tel tap" href="tel:+74950000000">+7 (495) 000-00-00</a>
+      <a class="v-btn" href="#svyaz">Связаться</a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- 1 · hero -->
+    <section data-v-act="pin" data-v-span="1.6" data-v-drift="#0d0e10" aria-label="Продажа самолётов">
+      <div data-v-stage>
+        <div class="v-layer hero__back" data-v-parallax="-0.6">
+          <img src="assets/hero.webp" alt="" width="1920" height="1080">
+        </div>
+        <div class="hero__veil" aria-hidden="true"></div>
+        <div class="hero__copy">
+          <p class="demo-for">Демо для Дмитрия · лендинг «Самолёты»</p>
+          <h1 class="v-display v-display--xl" data-v-cue="0 0.85 0" data-v-kinetic="lines" data-hero-cue>Частные самолёты и вертолёты. <em>Подберём</em> борт под вашу задачу</h1>
+          <div data-v-cue="0 0.85 0" data-v-rise="0" data-hero-cue>
+            <p class="v-lede">Реальные борта с проверенной историей и документами. Сопровождаем сделку от первого звонка до постановки на учёт.</p>
+            <div class="hero__cta">
+              <a class="v-btn" href="#park">Смотреть борта</a>
+              <a class="v-btn v-btn--ghost" href="#svyaz">Связаться</a>
+            </div>
+          </div>
+        </div>
+        <div class="hero__note" data-v-cue="0 0.7 0" data-v-rise="0" data-hero-cue>
+          <span><b>Поршневые, турбовинтовые, джеты</b> – и вертолёты</span>
+          <span><b>Проверка</b> налёта, истории, документов</span>
+          <span><b>Сделка</b> под ключ</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · о подходе -->
+    <section class="v-section" data-v-act="flow" data-v-drift="#101114" id="about" aria-label="О компании">
+      <div class="v-wrap about__grid">
+        <div class="v-stack" data-v-in data-v-stagger="60">
+          <span class="v-label">О нас</span>
+          <h2 class="v-display v-display--lg">Покупка самолёта – это не покупка машины</h2>
+          <p class="v-body v-soft">Цена борта говорит меньше, чем его журнал. Мы берём на себя проверку: налёт, ремонты, ресурсы двигателя, юридическую чистоту. Вы получаете честный отчёт и решаете спокойно.</p>
+        </div>
+        <ul class="about__list" data-v-in data-v-stagger="90">
+          <li><h3>Подбор под задачу</h3><p>Дальность, число пассажиров, площадки, бюджет на содержание. Предлагаем два-три борта, а не весь рынок.</p></li>
+          <li><h3>Проверка перед сделкой</h3><p>История, документы, техническое состояние. Независимый осмотр на любой площадке.</p></li>
+          <li><h3>Сопровождение до учёта</h3><p>Договор, расчёты, перегон, постановка на учёт и страхование.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3 · каталог: лента карточек -->
+    <section data-v-act="pan" data-v-span="4.2" data-v-drift="#0d0e10" id="park" aria-label="Борта в продаже">
+      <div data-v-stage class="fleet__stage">
+        <div class="rail" data-v-pan="0.06">
+          <div class="rail__intro">
+            <span class="v-label">В продаже сейчас</span>
+            <h2 class="v-display v-display--md">Борта в наличии</h2>
+            <p class="v-body v-soft">Пример текущего парка. Листайте вбок. Цены ориентировочные, точная стоимость зависит от налёта и комплектации конкретного борта.</p>
+          </div>
+
+          <article class="card">
+            <div class="card__img"><img src="assets/jet-midsize.webp" alt="Бизнес-джет среднего класса" width="1200" height="900" loading="lazy"></div>
+            <div class="card__body">
+              <span class="v-label">Бизнес-джет · средний класс</span>
+              <h3>Challenger 350</h3>
+              <ul class="card__spec">
+                <li><b>9 мест</b>пассажиров</li>
+                <li><b>5 900 км</b>дальность</li>
+                <li><b>2016</b>год выпуска</li>
+                <li><b>≈ 1 900 ч</b>налёт</li>
+              </ul>
+              <div class="card__foot">
+                <span class="card__price v-nums">по запросу<small>ориентир: от 15 млн $</small></span>
+                <a class="card__link" href="#svyaz">Запросить</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card__img"><img src="assets/jet-light.webp" alt="Лёгкий бизнес-джет" width="1200" height="900" loading="lazy"></div>
+            <div class="card__body">
+              <span class="v-label">Бизнес-джет · лёгкий класс</span>
+              <h3>Phenom 300</h3>
+              <ul class="card__spec">
+                <li><b>7 мест</b>пассажиров</li>
+                <li><b>3 650 км</b>дальность</li>
+                <li><b>2014</b>год выпуска</li>
+                <li><b>≈ 2 400 ч</b>налёт</li>
+              </ul>
+              <div class="card__foot">
+                <span class="card__price v-nums">по запросу<small>ориентир: от 6 млн $</small></span>
+                <a class="card__link" href="#svyaz">Запросить</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card__img"><img src="assets/turboprop.webp" alt="Турбовинтовой самолёт" width="1200" height="900" loading="lazy"></div>
+            <div class="card__body">
+              <span class="v-label">Турбовинтовой</span>
+              <h3>Pilatus PC-12</h3>
+              <ul class="card__spec">
+                <li><b>9 мест</b>пассажиров</li>
+                <li><b>3 400 км</b>дальность</li>
+                <li><b>2012</b>год выпуска</li>
+                <li><b>≈ 3 100 ч</b>налёт</li>
+              </ul>
+              <div class="card__foot">
+                <span class="card__price v-nums">по запросу<small>ориентир: от 3 млн $</small></span>
+                <a class="card__link" href="#svyaz">Запросить</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card__img"><img src="assets/piston.webp" alt="Поршневой самолёт" width="1200" height="900" loading="lazy"></div>
+            <div class="card__body">
+              <span class="v-label">Поршневой · одномоторный</span>
+              <h3>Cirrus SR22</h3>
+              <ul class="card__spec">
+                <li><b>4 места</b>пассажиров</li>
+                <li><b>1 900 км</b>дальность</li>
+                <li><b>2018</b>год выпуска</li>
+                <li><b>≈ 600 ч</b>налёт</li>
+              </ul>
+              <div class="card__foot">
+                <span class="card__price v-nums">по запросу<small>ориентир: от 0,6 млн $</small></span>
+                <a class="card__link" href="#svyaz">Запросить</a>
+              </div>
+            </div>
+          </article>
+
+
+
+          <article class="card">
+            <div class="card__img"><img src="assets/twin.webp" alt="Двухмоторный самолёт" width="1200" height="900" loading="lazy"></div>
+            <div class="card__body">
+              <span class="v-label">Поршневой · двухмоторный</span>
+              <h3>Diamond DA62</h3>
+              <ul class="card__spec"><li><b>7 мест</b>пассажиров</li><li><b>2 100 км</b>дальность</li><li><b>2017</b>год выпуска</li><li><b>≈ 900 ч</b>налёт</li></ul>
+              <div class="card__foot">
+                <span class="card__price v-nums">по запросу<small>ориентир: от 0,9 млн $</small></span>
+                <a class="card__link" href="#svyaz">Запросить</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card__img"><img src="assets/heli.webp" alt="Вертолёт" width="1200" height="900" loading="lazy"></div>
+            <div class="card__body">
+              <span class="v-label">Вертолёт · двухдвигательный</span>
+              <h3>Airbus H135</h3>
+              <ul class="card__spec"><li><b>6 мест</b>пассажиров</li><li><b>620 км</b>дальность</li><li><b>2015</b>год выпуска</li><li><b>≈ 1 500 ч</b>налёт</li></ul>
+              <div class="card__foot">
+                <span class="card__price v-nums">по запросу<small>ориентир: от 4 млн $</small></span>
+                <a class="card__link" href="#svyaz">Запросить</a>
+              </div>
+            </div>
+          </article>
+
+          <div class="fleet__note">Нужной модели нет в списке? Найдём под заказ на мировом рынке.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · как проходит сделка -->
+    <section data-v-act="pin" data-v-span="2.8" data-v-drift="#0d0e10" id="process" aria-label="Как проходит сделка">
+      <div data-v-stage>
+        <div class="v-layer flow__bg" data-v-parallax="-0.4"><img src="assets/cabin.webp" alt="" width="1920" height="2160" loading="lazy"></div>
+        <div class="flow__veil" aria-hidden="true"></div>
+        <div class="flow__head" data-v-cue="0 1 0 0">
+          <span class="v-label">Как проходит сделка</span>
+          <h2 class="v-display v-display--md">Четыре шага</h2>
+        </div>
+        <div class="flow__steps">
+          <div data-v-cue="0 0.24 0 0.06"><span class="n">01</span><h3>Задача и бюджет</h3><p>Обсуждаем, как и куда вы летаете. Фиксируем рамки по цене и содержанию.</p></div>
+          <div data-v-cue="0.22 0.5 0.06 0.06"><span class="n">02</span><h3>Подбор и проверка</h3><p>Показываем варианты, проверяем историю и документы выбранного борта.</p></div>
+          <div data-v-cue="0.48 0.76 0.06 0.06"><span class="n">03</span><h3>Осмотр и договор</h3><p>Независимый технический осмотр, согласование условий, договор и расчёты.</p></div>
+          <div data-v-cue="0.74 2 0.06 0"><span class="n">04</span><h3>Перегон и учёт</h3><p>Доставка борта, постановка на учёт, страхование. Вы получаете ключи.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · финал -->
+    <section data-v-act="pin" data-v-span="1.5" data-v-drift="#0d0e10" id="svyaz" aria-label="Связаться">
+      <div data-v-stage>
+        <div class="v-layer cta__bg"><img src="assets/hero.webp" alt="" width="1920" height="1080" loading="lazy"></div>
+        <div class="cta__veil" aria-hidden="true"></div>
+        <div class="cta__copy" data-v-cue="0.04">
+          <h2 class="v-display v-display--md">Расскажите о задаче – <em>вернёмся с вариантами</em></h2>
+          <p class="v-lede">Напишите, какой борт нужен или что хотите продать. Ответим лично и без обязательств.</p>
+          <div class="cta__btns">
+            <a class="v-btn" href="https://t.me/aerovektor_demo">Написать в Telegram</a>
+            <a class="v-btn v-btn--ghost" href="tel:+74950000000">+7 (495) 000-00-00</a>
+          </div>
+          <div class="cta__contacts">
+            <span>Email: <a href="mailto:hello@aerovektor.example">hello@aerovektor.example</a></span>
+            <span>Москва, офис по договорённости · ежедневно 9:00–21:00</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <footer class="foot">© Аэровектор. Витрина борта – пример. Данные и цены ориентировочные и не являются публичной офертой.</footer>
+</div>
+
+<script src="vibe.js"></script>
+<script>
+  (function () {
+    if (window.matchMedia('(max-width: 760px)').matches) {
+      document.querySelectorAll('[data-hero-cue]').forEach(function (el) { el.setAttribute('data-v-cue', '0 1 0 0'); });
+    }
+  })();
+  Vibe.mount(document.querySelector('.v-page'));
+  (function () {
+    var bar = document.getElementById('bar'), on = null;
+    function check() { var s = window.scrollY > 80; if (s !== on) { on = s; bar.classList.toggle('is-scrolled', s); } }
+    window.addEventListener('scroll', check, { passive: true }); check();
+  })();
+</script>
+</body>
+</html>
